@@ -1,0 +1,14 @@
+Meeting Notes - Project Kickoff
+
+Attendees: Alice, Bob, Carol, Dave
+
+Agenda:
+1. Introductions
+2. Project timeline
+3. Budget review
+4. Next steps
+
+Action items:
+- Alice to draft requirements doc
+- Bob to set up repo
+- Carol to schedule follow-up

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TextCompare - Text File Compare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/perl.min.js" integrity="sha384-0KVrckZbdy1irSnLt4c2/2ChyACCx4gdBhrjwpzfszqDweaffQIuq0TBiYO+MpJ8" crossorigin="anonymous"></script><link rel="stylesheet" href="css/stylesheet.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="brand">Text<span>compare</span></div>
+      <div class="tagline">Line-by-line text comparison, entirely in your browser.</div>
+    </div>
+  </header>
+
+  <div class="upload-row">
+    <label class="dropzone" id="dropzoneA">
+      <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 4v11M7 9l5-5 5 5M5 19h14" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="dz-text">
+        <div class="dz-label">File A (original)</div>
+        <div class="dz-filename placeholder" id="nameA">Click or drop any file</div>
+      </div>
+      <input type="file" id="fileA">
+    </label>
+
+    <label class="dropzone" id="dropzoneB">
+      <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 4v11M7 9l5-5 5 5M5 19h14" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="dz-text">
+        <div class="dz-label">File B (revised)</div>
+        <div class="dz-filename placeholder" id="nameB">Click or drop any file</div>
+      </div>
+      <input type="file" id="fileB">
+    </label>
+  </div>
+
+  <div class="binary-warning" id="binaryWarning">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M12 9v4M12 17h.01M10.3 3.9L2.5 17.5a1.5 1.5 0 001.3 2.3h16.4a1.5 1.5 0 001.3-2.3L13.7 3.9a1.5 1.5 0 00-2.6 0z" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span id="binaryWarningText">One of these files looks binary, not text. Comparison may be unreliable.</span>
+  </div>
+
+  <div class="controls-row">
+    <div class="options">
+      <label class="opt"><input type="checkbox" id="optWhitespace"> Ignore whitespace</label>
+      <label class="opt"><input type="checkbox" id="optCase"> Ignore case</label>
+    </div>
+    <button class="btn" id="compareBtn" disabled>Compare files</button>
+  </div>
+
+  <div class="statbar" id="statbar">
+    <span class="stat"><span class="filename-tag" id="statNames">-</span></span>
+    <span class="stat added">+ <b id="statAdded">0</b> added</span>
+    <span class="stat removed">- <b id="statRemoved">0</b> removed</span>
+    <span class="stat">= <b id="statUnchanged">0</b> unchanged</span>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    Upload two files above, then click Compare files.
+  </div>
+
+  <div class="diff-panel" id="diffPanel">
+    <div class="pane-heads">
+      <div class="ph">
+        <span class="ph-name" id="headA">File A</span>
+        <select class="ph-lang-select" id="langSelectA" aria-label="Highlighting language for File A"></select>
+      </div>
+      <div class="ph">
+        <span class="ph-name" id="headB">File B</span>
+        <select class="ph-lang-select" id="langSelectB" aria-label="Highlighting language for File B"></select>
+      </div>
+    </div>
+    <div class="diff-scroll">
+      <table class="diff-table">
+        <colgroup>
+          <col class="colnum"><col><col class="colnum"><col>
+        </colgroup>
+        <tbody id="diffBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>Nothing you upload leaves your browser.</footer>
+</div>
+
+<script src="js/diff-core.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
