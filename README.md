@@ -1,5 +1,7 @@
 # File Compare
 
+**[Live Demo](https://scttech.github.io/text_compare_tool/)** — try it in your browser, no download required.
+
 Sometimes I need to compare files. I have various tools that I can do this with, some fancy and some straight forward. 
 
 For example... once in a while, I have to incorporate changes that were done directly on a server instead of properly promoted through source control.
