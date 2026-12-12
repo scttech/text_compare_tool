@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/text_compare_logo.png" alt="Text Compare" width="600">
+</p>
+
 # File Compare
 
 **[Live Demo](https://scttech.github.io/text_compare_tool/)** — try it in your browser, no download required.
